@@ -44,3 +44,17 @@ IMPORTANT: Qdrant local mode allows one process at a time. Stop `python app.py` 
 - LLM_MODEL: qwen2.5:7b (best multilingual balance), llama3.1:8b, gemma2:9b. Low RAM: qwen2.5:3b.
 - PAPER_CONTEXT_CHUNKS / LLM_NUM_CTX: more context per generation call (needs more RAM).
 Updated on 13 Oct 2026
+
+
+
+
+
+## Debugging retrieval
+
+To see which chunks are retrieved for a question and what the model answers, run this from the project root:
+
+```bash
+python -m src.rag.debug_retrieval "Which locker numbers remain open?"
+```
+
+The script lists the indexed books, shows the rewritten query, prints the chunks sent to the LLM with their scores, and streams the final answer with its sources.
