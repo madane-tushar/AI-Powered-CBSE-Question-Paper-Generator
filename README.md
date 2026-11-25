@@ -58,3 +58,9 @@ python -m src.rag.debug_retrieval "Which locker numbers remain open?"
 ```
 
 The script lists the indexed books, shows the rewritten query, prints the chunks sent to the LLM with their scores, and streams the final answer with its sources.
+## Project Structure
+- `src/ingestion/`: PDF loading, chunking, and indexing into Qdrant
+- `src/rag/`: retrieval, prompts, and the LLM answer pipeline
+- `src/paper/`: question paper generation and Word/PDF export
+- `src/utils/`: text helper functions
+- `templates/` and `static/`: Flask web UI
