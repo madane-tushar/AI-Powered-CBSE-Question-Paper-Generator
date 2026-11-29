@@ -46,7 +46,11 @@ IMPORTANT: Qdrant local mode allows one process at a time. Stop `python app.py` 
 Updated on 13 Oct 2026
 
 
-
+## Features
+- Generates CBSE-style question papers with an answer key
+- Exports papers to Word and PDF
+- Answers questions from the textbooks using local RAG
+- Runs fully offline with Ollama, Qdrant, and Flask
 
 
 ## Debugging retrieval
