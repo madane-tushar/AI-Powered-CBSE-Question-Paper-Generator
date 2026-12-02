@@ -58,6 +58,10 @@ IMPORTANT: Qdrant local mode allows one process at a time. Stop `python app.py` 
 - `LLM_MODEL`: qwen2.5:7b (best multilingual balance), llama3.1:8b, gemma2:9b. Low RAM: qwen2.5:3b.
 - `PAPER_CONTEXT_CHUNKS` / `LLM_NUM_CTX`: more context per generation call (needs more RAM).
 
+## Troubleshooting
+- **Ingestion fails with a Qdrant lock error:** Qdrant local mode allows one process at a time. Stop `python app.py` before running the ingestion.
+- **Answers say "not found" too often:** lower `MIN_SCORE` in `config.py`. If answers are wrong, raise it.
+- **Out of memory:** use a smaller model, for example `ollama pull qwen2.5:3b`, and set `LLM_MODEL` in `config.py`.
 ## Debugging retrieval
 To see which chunks are retrieved for a question and what the model answers, run this from the project root:
 
