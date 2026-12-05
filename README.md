@@ -8,6 +8,14 @@ Generates CBSE-style question papers (with answer key, Word + PDF export) for Cl
 - Answers questions from the textbooks using local RAG
 - Runs fully offline with Ollama, Qdrant, and Flask
 
+
+## Tech Stack
+- Backend and web app: Python, Flask
+- Vector database: Qdrant (local mode)
+- LLM: Ollama (default `qwen2.5:7b`)
+- Embeddings: multilingual embedding model (configurable in `config.py`)
+- OCR fallback for scanned pages: Tesseract (optional)
+- 
 ## 1. Setup
 ```bash
 python -m venv venv
