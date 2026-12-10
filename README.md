@@ -234,13 +234,6 @@ Generated papers are saved in `data/papers/` and displayed under Previous Papers
 
 If you change the embedding model or embedding dimension, update the corresponding configuration and rebuild the index using `--reset`.
 
-## 8. Debugging Retrieval
-
-To inspect which textbook chunks are retrieved for a question, run:
-
-```bash
-python -m src.rag.debug_retrieval "Which locker numbers remain open?"
-```
 
 This script displays:
 - Indexed textbooks.
