@@ -1,8 +1,8 @@
-<div align="center">
-
 # AI-Powered CBSE Question Paper Generator
 
 **Generate CBSE-style question papers with answer keys and ask questions directly from textbooks, using a fully local RAG pipeline.**
+
+<div align="center">
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-Web%20App-000000?logo=flask&logoColor=white)
@@ -41,20 +41,22 @@ This project helps teachers and students work with CBSE textbooks for **Classes 
 
 Everything runs on your own machine. No cloud API or API key is required, and textbook data never leaves your system.
 
-**Pipeline:** `PDF → Text Extraction → Chunking → Multilingual Embeddings → Qdrant → Ollama LLM → Flask Web App`
+**Pipeline:**
+
+`PDF → Text Extraction → Chunking → Multilingual Embeddings → Qdrant → Ollama LLM → Flask Web App`
 
 ---
 
 ## Features
 
-- CBSE-style question papers with **answer keys**
-- Supports **Classes 8, 9 and 10** across multiple subjects and chapters
-- Configurable **difficulty, language, duration and question pattern**
-- Export to **Word (.docx)** and **PDF**
-- **Ask Books**: textbook-grounded Q&A with source references
-- **OCR support** for scanned textbook pages (Tesseract)
-- **Fully local**: Ollama + Qdrant + Flask, no external services
-- Previous papers saved and listed in the app
+- CBSE-style question papers with **answer keys**.
+- Supports **Classes 8, 9 and 10** across multiple subjects and chapters.
+- Configurable **difficulty, language, duration and question pattern**.
+- Export to **Word (.docx)** and **PDF**.
+- **Ask Books:** Textbook-grounded Q&A with source references.
+- **OCR support** for scanned textbook pages using Tesseract.
+- **Fully local:** Ollama + Qdrant + Flask, no external services.
+- Previous papers saved and listed in the application.
 
 ---
 
@@ -63,9 +65,9 @@ Everything runs on your own machine. No cloud API or API key is required, and te
 | Component | Technology |
 |---|---|
 | Backend | Python |
-| Web framework | Flask |
-| Vector database | Qdrant (local mode) |
-| LLM runtime | Ollama |
+| Web Framework | Flask |
+| Vector Database | Qdrant (Local Mode) |
+| LLM Runtime | Ollama |
 | Default LLM | Qwen 2.5 7B |
 | Embeddings | Multilingual embedding model (e5 / BGE-M3) |
 | OCR | Tesseract |
@@ -81,12 +83,16 @@ flowchart TD
     B --> C[Text Chunking]
     C --> D[Multilingual Embeddings]
     D --> E[(Qdrant Vector DB)]
+
     F[User Question or Paper Request] --> G[RAG Retrieval]
     E --> G
+
     G --> H[Ollama LLM]
     H --> I[Flask Web App]
+
     I --> J[Ask Books]
     I --> K[Generate Paper]
+
     K --> L[Answer Key]
     L --> M[Word .docx]
     L --> N[PDF]
@@ -102,17 +108,18 @@ flowchart TD
 |---|---|---|
 | [Python 3.10+](https://www.python.org/downloads/) | Runtime | Yes |
 | [Git](https://git-scm.com/) | Clone the repository | Yes |
-| [Ollama](https://ollama.com) | Run the local LLM | Yes |
+| [Ollama](https://ollama.com/) | Run the local LLM | Yes |
 | [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) | Scanned PDFs | Optional |
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/madane-tushar/AI-Powered-CBSE-Question-Paper-Generator.git
+
 cd AI-Powered-CBSE-Question-Paper-Generator
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 **Windows**
 
@@ -128,13 +135,15 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 4. Download the LLM
+
+Install Ollama and download the default model:
 
 ```bash
 ollama pull qwen2.5:7b
@@ -148,7 +157,7 @@ ollama pull qwen2.5:3b
 
 If you use a different model, update `LLM_MODEL` in `config.py`.
 
-### 5. Add textbook PDFs
+### 5. Add Textbook PDFs
 
 Place the PDFs in the following folder structure:
 
@@ -166,7 +175,7 @@ data/
             └── textbook.pdf
 ```
 
-### 6. Index the textbooks
+### 6. Index the Textbooks
 
 Run from the project root:
 
@@ -182,7 +191,7 @@ python -m src.ingestion.ingest --reset
 
 > Scanned pages use OCR automatically when Tesseract and the required language data are installed.
 
-### 7. Run the application
+### 7. Run the Application
 
 Start Ollama if it is not already running:
 
@@ -190,13 +199,15 @@ Start Ollama if it is not already running:
 ollama serve
 ```
 
-In a second terminal, activate the virtual environment and start the app:
+In a second terminal, activate the virtual environment and start the application:
 
 ```bash
 python app.py
 ```
 
-Open **http://127.0.0.1:5000** in your browser.
+Open the application in your browser:
+
+**http://127.0.0.1:5000**
 
 > **Important:** Qdrant local mode allows only one process to access the database at a time. Stop `python app.py` before running ingestion.
 
@@ -204,7 +215,7 @@ Open **http://127.0.0.1:5000** in your browser.
 
 ## Usage
 
-### Generate a question paper
+### Generate a Question Paper
 
 1. Open the **Generate Paper** tab.
 2. Select the **Class** and **Subject**.
@@ -217,7 +228,7 @@ Open **http://127.0.0.1:5000** in your browser.
 
 Generated papers are saved in `data/papers/` and shown under **Previous Papers**.
 
-### Default question paper pattern
+### Default Question Paper Pattern
 
 | Question Type | Questions | Marks Each | Total Marks |
 |---|---:|---:|---:|
@@ -229,7 +240,9 @@ Generated papers are saved in `data/papers/` and shown under **Previous Papers**
 
 ### Ask Books
 
-Use the **Ask Books** tab to ask any question from the indexed textbooks. Each answer is generated from retrieved textbook passages, and the sources are shown with the answer.
+Use the **Ask Books** tab to ask questions from the indexed textbooks.
+
+Each answer is generated from retrieved textbook passages, and the sources are shown with the answer.
 
 ---
 
@@ -246,14 +259,18 @@ All settings are in `config.py`.
 | `PAPER_CONTEXT_CHUNKS` | Number of context chunks used for paper generation |
 | `LLM_NUM_CTX` | LLM context window size |
 
-### Supported models
+### Supported Models
 
 | Type | Options |
 |---|---|
 | LLM | `qwen2.5:7b` (default), `llama3.1:8b`, `gemma2:9b`, `qwen2.5:3b` (low RAM) |
 | Embeddings | `multilingual-e5-base`, `BAAI/bge-m3` |
 
-> If you change the embedding model or `EMBED_DIM`, update `config.py` and rebuild the index with `python -m src.ingestion.ingest --reset`.
+> If you change the embedding model or `EMBED_DIM`, update `config.py` and rebuild the index:
+
+```bash
+python -m src.ingestion.ingest --reset
+```
 
 ---
 
@@ -267,10 +284,10 @@ python -m src.rag.test_retrieval
 
 It displays:
 
-- Indexed textbooks
-- Rewritten search query
-- Retrieved text chunks and their scores
-- Final LLM-generated answer and sources
+- Indexed textbooks.
+- Rewritten search query.
+- Retrieved text chunks and their scores.
+- Final LLM-generated answer and sources.
 
 ---
 
@@ -314,11 +331,11 @@ AI-Powered-CBSE-Question-Paper-Generator/
 
 ## Roadmap
 
-- [ ] Faster response times through model and retrieval tuning
-- [ ] Improved answer accuracy and source selection
-- [ ] Answer validation step for generated questions
-- [ ] Support for more subjects and additional classes
-- [ ] Docker setup for one-command deployment
+- [ ] Faster response times through model and retrieval tuning.
+- [ ] Improved answer accuracy and source selection.
+- [ ] Answer validation step for generated questions.
+- [ ] Support for more subjects and additional classes.
+- [ ] Docker setup for one-command deployment.
 
 ---
 
